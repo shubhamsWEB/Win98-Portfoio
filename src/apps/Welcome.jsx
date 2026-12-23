@@ -23,7 +23,7 @@ export default function Welcome({ openApp, close }) {
           <p>{profile.tagline}</p>
           <p>
             6+ years shipping production software. Currently a {profile.title.toLowerCase()} at Ford,
-            and the creator of Murmur.
+            and the creator of Murmur and Sudoku Clan.
           </p>
         </div>
         <div className="welcome-actions">

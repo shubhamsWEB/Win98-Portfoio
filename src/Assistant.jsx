@@ -25,7 +25,7 @@ const TIPS = {
   about: { text: "Want a quick summary of Shubham's experience?", ask: "Summarize Shubham's experience." },
   contact: { text: "Before you write, I can answer quick questions about Shubham.", ask: null },
 };
-const ACTION_LABELS = { projects: "My Projects", about: "About Shubham", resume: "My Resume", contact: "New Message", browser: "Live Demos" };
+const ACTION_LABELS = { projects: "My Projects", about: "About Shubham", resume: "My Resume", contact: "New Message", browser: "Live Demos", murmur: "the Murmur film" };
 
 const ERRORS = {
   429: "So many questions! Give me a minute to catch my breath.",

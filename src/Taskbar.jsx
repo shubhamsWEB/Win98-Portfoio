@@ -52,6 +52,7 @@ export default function Taskbar({ wm, focused, dispatch, openApp, viewport, onSh
         },
         { label: "Games", icon: icons.directory, items: [app("bughunt", "Bug Hunt"), app("reels", "Lucky Reels"), app("sudoku", "Sudoku Clan")] },
         app("browser", "Internet Explorer"),
+        app("murmur", "Media Player"),
         app("dos", "MS-DOS Prompt"),
         app("computer", "Windows Explorer"),
       ],
@@ -65,7 +66,8 @@ export default function Taskbar({ wm, focused, dispatch, openApp, viewport, onSh
       label: "Favorites",
       icon: icons.folder,
       items: [
-        { label: "Murmur", icon: icons.explorer, onClick: external(liveOf("murmur")) },
+        { label: "Murmur", icon: icons.murmur, onClick: external(liveOf("murmur")) },
+        { label: "Sudoku Clan", icon: icons.sudoku, onClick: external(liveOf("sudoku")) },
         { separator: true },
         { label: "GitHub", icon: icons.github, onClick: external(links.github) },
         { label: "LinkedIn", icon: icons.linkedin, onClick: external(links.linkedin) },

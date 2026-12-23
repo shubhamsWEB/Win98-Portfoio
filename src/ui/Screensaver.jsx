@@ -30,7 +30,10 @@ export default function Screensaver() {
       const idle = Date.now() - last.current > saverMinutes * 60_000;
       // Events inside an iframe never reach us, so don't interrupt someone using a demo.
       const inFrame = document.activeElement?.tagName === "IFRAME";
-      if (saver !== "none" && idle && !inFrame && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Nor someone watching a film.
+      const watching = [...document.querySelectorAll("video")].some((v) => !v.paused);
+      if (watching) touch();
+      if (saver !== "none" && idle && !inFrame && !watching && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setActive(true);
       }
     }, 5000);

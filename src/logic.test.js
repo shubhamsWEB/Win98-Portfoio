@@ -42,7 +42,8 @@ test("dos commands", () => {
   assert.deepEqual(run("xyzzy", "C:\\").out, ["Bad command or file name"]);
   assert.equal(run("CD PROJECTS", "C:\\").cwd, "C:\\PROJECTS");
   assert.equal(run("cd..", "C:\\PROJECTS").cwd, "C:\\");
-  assert.equal(run("open murmur", "C:\\").url, "https://usemurmur.live/");
+  assert.equal(run("open murmur", "C:\\").url, "https://usemurmur.org/");
+  assert.equal(run("start murmur", "C:\\").app, "murmur");
   assert.equal(run("start notepad", "C:\\").app, "notepad");
   assert.equal(run("start sudoku", "C:\\").app, "sudoku");
   assert.ok(run("type readme.txt", "C:\\").out[0].startsWith("Welcome"));
