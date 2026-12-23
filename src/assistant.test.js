@@ -30,9 +30,11 @@ test("validateChat rejects anything that could run up cost or change the prompt"
 });
 
 test("splitLinks only links URLs the site already lists", () => {
-  const known = "https://usemurmur.live/";
+  const known = "https://usemurmur.org/";
   assert.deepEqual(splitLinks(`See ${known}.`), [{ text: "See " }, { text: known, url: known }, { text: "." }]);
   assert.equal(splitLinks("https://play.sudokuclan.app/")[0].url, "https://play.sudokuclan.app/");
+  const store = "https://play.google.com/store/apps/details?id=app.sudokuclan";
+  assert.equal(splitLinks(`Get it: ${store}.`)[1].url, store);
   assert.deepEqual(splitLinks("Go to https://evil.test/x now"), [{ text: "Go to " }, { text: "https://evil.test/x" }, { text: " now" }]);
   assert.deepEqual(splitLinks("javascript:alert(1)"), [{ text: "javascript:alert(1)" }]);
 });
@@ -66,6 +68,6 @@ test("parseReply hides a marker that is still streaming", () => {
 
 test("system prompt has the facts and none of the excluded details", () => {
   const prompt = buildSystemPrompt();
-  for (const fact of ["Murmur", "Ford Motor Company", "Murmur 1.7.3", "Hinglish", "Sudoku Clan", "Battle Royale", "Bengaluru"]) assert.ok(prompt.includes(fact), fact);
+  for (const fact of ["Murmur", "Ford Motor Company", "Live mode", "Hinglish", "App Store", "BranchLink", "Sudoku Clan", "Battle Royale", "Bengaluru"]) assert.ok(prompt.includes(fact), fact);
   for (const excluded of [/nexus/i, /saleshq/i, /\+\d{1,3}[\s-]?\d{6,}/, /@gmail\.com/]) assert.ok(!excluded.test(prompt), String(excluded));
 });

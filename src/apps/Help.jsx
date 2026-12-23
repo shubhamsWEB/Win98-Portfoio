@@ -29,6 +29,7 @@ const TOPICS = [
   {
     title: "Things to try",
     body: [
+      "Open Murmur to watch my voice assistant at work, in 70 seconds.",
       "Open MS-DOS Prompt and type HELP.",
       "Draw something in Paint, then save it. Play Bug Hunt.",
       "Change the wallpaper in Display Properties. Your choice is remembered.",

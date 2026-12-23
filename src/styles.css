@@ -190,7 +190,7 @@ fieldset { margin-bottom: 12px; }
 .chips li { padding: 1px 6px; background: var(--face); box-shadow: var(--raised); font: 11px "Pixelated MS Sans Serif", Arial; }
 @container (max-width: 620px) {
   .details-list { display: block; overflow: auto; }
-  .explorer-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); overflow: auto; }
+  .explorer-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content minmax(max-content, 1fr); overflow: auto; }
   .explorer-tree { display: flex; flex-wrap: wrap; }
   .explorer-tree .tree-item { width: auto; }
   .explorer-tree .tree-item small { margin-left: 2px; }
@@ -233,6 +233,18 @@ fieldset { margin-bottom: 12px; }
 .sudoku { position: relative; background: #1d2b6b; }
 .sudoku iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; }
 .sudoku-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #fff; font: var(--reading); }
+
+/* Media Player */
+.player { display: flex; flex-direction: column; }
+.player-screen { position: relative; flex: 1; min-height: 0; background: #000; box-shadow: var(--sunken); padding: 2px; }
+.player-screen video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.player-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 18px; font-weight: 700; }
+.player .player-seek { flex: none !important; width: calc(100% - 16px); margin: 8px 8px 4px; }
+.player-bar { flex: none !important; display: flex; align-items: center; gap: 4px; padding: 6px 8px; }
+.player-bar button { min-width: 30px; padding: 0; display: grid; place-items: center; flex: none; }
+.player-bar p { flex: 1; min-width: 0; margin: 0 8px; font: 12px/1.35 Tahoma, Arial, sans-serif; color: #111; }
+.player-bar .btn-link { flex: none; font-weight: 700; }
+.player-time { flex: 0 0 90px; text-align: right; }
 
 /* Date/time */
 .datetime { display: flex; flex-direction: column; padding: 10px; }

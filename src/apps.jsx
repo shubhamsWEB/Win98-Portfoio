@@ -4,6 +4,7 @@ import Projects from "./apps/Projects.jsx";
 import Contact from "./apps/Contact.jsx";
 import Browser from "./apps/Browser.jsx";
 import Reels from "./apps/Reels.jsx";
+import Murmur from "./apps/Murmur.jsx";
 import Sudoku from "./apps/Sudoku.jsx";
 import DateTime from "./apps/DateTime.jsx";
 import Computer from "./apps/Computer.jsx";
@@ -26,7 +27,7 @@ import { icons as i } from "./icons.js";
 export const apps = {
   welcome: { title: "Welcome", icon: i.computer, Component: Welcome, w: 520, h: 330, center: true, resizable: false },
   about: { title: "About Shubham", icon: i.users, Component: About, w: 560, h: 500 },
-  projects: { title: "C:\\Projects", icon: i.folder, Component: Projects, w: 800, h: 540 },
+  projects: { title: "C:\\Projects", icon: i.folder, Component: Projects, w: 800, h: 590 },
   contact: { title: "New Message", icon: i.message, Component: Contact, w: 460, h: 460 },
   browser: { title: "Internet Explorer", icon: i.explorer, Component: Browser, w: 900, h: 620 },
   resume: { title: "Resume.pdf", icon: i.pdf, Component: Resume, w: 720, h: 620 },
@@ -39,6 +40,7 @@ export const apps = {
   calculator: { title: "Calculator", icon: i.calc, Component: Calculator, w: 260, h: 310, resizable: false },
   bughunt: { title: "Bug Hunt", icon: i.bug, Component: BugHunt, w: 320, h: 430, resizable: false },
   reels: { title: "Lucky Reels", icon: i.reels, Component: Reels, w: 320, h: 300, resizable: false },
+  murmur: { title: "Murmur.avi - Media Player", icon: i.murmur, Component: Murmur, w: 640, h: 494 },
   sudoku: { title: "Sudoku Clan", icon: i.sudoku, Component: Sudoku, w: 440, h: 760 },
   find: { title: "Find: All Files", icon: i.search, Component: Find, w: 520, h: 400 },
   run: { title: "Run", icon: i.run, Component: Run, w: 380, h: 170, resizable: false },

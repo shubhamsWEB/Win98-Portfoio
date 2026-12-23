@@ -43,6 +43,7 @@ export default function Projects({ folder: folderProp = "ai", select, request, o
 
   const actions = (p) => [
     { label: "Open", onClick: () => open(p) },
+    ...(p.app ? [{ label: p.app[1], onClick: () => openApp(p.app[0]) }] : []),
     { label: "Preview", disabled: !p.frame, onClick: () => preview(p) },
     { label: "View Source", disabled: !p.source, onClick: () => source(p) },
   ];
@@ -127,12 +128,18 @@ export default function Projects({ folder: folderProp = "ai", select, request, o
             ))}
           </ul>
           <div className="row">
+            {selected.app && (
+              <button className="default" onClick={() => openApp(selected.app[0])}>{selected.app[1]}</button>
+            )}
             {selected.frame && (
-              <button className="default" onClick={() => preview(selected)}>Preview</button>
+              <button className={selected.app ? "" : "default"} onClick={() => preview(selected)}>Preview</button>
             )}
             {selected.live && (
               <a className="btn-link" href={selected.live} target="_blank" rel="noreferrer">Open site</a>
             )}
+            {selected.stores?.map(([name, url]) => (
+              <a key={name} className="btn-link" href={url} target="_blank" rel="noreferrer">{name}</a>
+            ))}
             {selected.source && (
               <a className="btn-link" href={selected.source} target="_blank" rel="noreferrer">Source</a>
             )}

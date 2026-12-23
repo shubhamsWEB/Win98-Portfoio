@@ -18,6 +18,8 @@ export const programs = {
   bughunt: "bughunt",
   reels: "reels",
   sudoku: "sudoku",
+  murmur: "murmur",
+  mplayer: "murmur",
   help: "help",
   projects: "projects",
   about: "about",

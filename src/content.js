@@ -4,7 +4,7 @@ export const profile = {
   title: "Software Engineer",
   tagline: "I build AI agent systems and the products around them.",
   summary:
-    "Software engineer with 6+ years designing, building and running production software across distributed systems, cloud and LLM infrastructure. I ship global web experiences at Ford, and I built Murmur, a private voice assistant.",
+    "Software engineer with 6+ years designing, building and running production software across distributed systems, cloud and LLM infrastructure. I ship global web experiences at Ford. On my own time I built Murmur, an open-source voice assistant for Mac and Windows, and Sudoku Clan, a multiplayer game on the App Store and Google Play.",
   facts: [
     ["Role", "Software Engineer, Ford Motor Company"],
     ["Experience", "6+ years"],
@@ -63,6 +63,14 @@ export const skills = [
   ["Cloud", "AWS, Google Cloud, Vercel"],
 ];
 
+// The Murmur film, played by Media Player. It streams from Murmur's own site, so it updates with it.
+export const film = {
+  src: "https://usemurmur.org/media/murmur-film.mp4",
+  captions: "https://usemurmur.org/media/film/captions.vtt",
+  seconds: 70,
+  download: "https://github.com/shubhamsWEB/murmur-app/releases/latest",
+};
+
 export const education = [
   ["B.Tech, Computer Science", "Shri Shankaracharya Group of Institutions, CSVTU", "2020"],
 ];
@@ -75,18 +83,20 @@ export const folders = [
 ];
 
 // `notes` is extra detail for Floppy, the AI assistant. It is not shown in My Projects.
+// `app` is [program id, button label] for a project that also runs as a program on this desktop.
 export const projects = [
   {
     id: "murmur",
     folder: "ai",
     name: "Murmur",
     year: "2026",
-    desc: "A free, open-source voice assistant for Mac and Windows. Hold a key and speak: it types in any app, finds files by what's inside them and carries out tasks across your apps. On the Mac it also remembers your people, promises and plans. Speech recognition stays on your computer.",
+    desc: "A free, open-source voice assistant for Mac and Windows. Hold a key and speak: it types in any app, finds files by what's inside them, takes your meeting notes and gets jobs done across your apps. In Live mode on the Mac you just talk, change your mind halfway, and it keeps working.",
     notes:
-      "Hold fn on a Mac, or Ctrl + Windows on a PC, and speak; Murmur works out whether to type the words or act on them. Dictation covers English, Hinglish (spoken Hindi written in Roman script) and 25 European languages, using NVIDIA Parakeet and a Hinglish Whisper model on the device. Commands rewrite, translate or reply to selected text, open apps and websites, change settings, work inside browser pages, run multi-step tasks and can start Claude Code or Codex. They run on a local model through Ollama, or on Claude or OpenAI with the user's own key. File search covers PDFs, documents, photos, audio and video. Memory arrived in version 1.7 and is Mac-only for now: a private, on-device record of people, commitments and plans, with a morning brief and an evening wrap-up. Murmur Cleanup is Murmur's own small model, trained to tidy dictation. The Mac app is native Swift and the Windows app is a Tauri shell. MIT licensed, launched on Product Hunt, and built on the open-source DigUp file search.",
-    stack: ["Swift", "Tauri", "On-device speech", "Local models", "AI agents"],
-    live: "https://usemurmur.live/",
+      "Speech is turned into text on the user's own computer unless they choose a cloud service. Hold fn on a Mac, or Ctrl + Windows on a PC, and speak; Murmur works out whether to type the words or act on them. Live mode (Mac only) is its standout feature: hands-free commands, with an orb at the top of the screen that shows what Murmur is doing and answers that open beside the thing you asked about, such as two flats compared side by side with the differences marked. It can be corrected mid-task without starting over, and it works with Murmur Cloud or the user's own key. Dictation covers English, Hinglish (spoken Hindi written in Roman script) and 25 more languages. Commands rewrite, translate or summarise selected text, open apps and websites, read the window in front, click, type and fill in forms, and can start Claude Code or Codex. Murmur asks before payments, deletions and account changes. Meeting notes work on Mac and Windows without a bot joining the call, stay hidden from screen sharing, and suggest answers while someone is asking. Reminders and scheduled tasks, and a private on-device memory of people, promises and plans, are Mac-only for now. Commands run on Murmur Agent, a Qwen3.5 4B model fine-tuned for Murmur that runs inside the app with nothing else to install, or on Murmur Cloud (optional, free up to a monthly allowance), or on the user's own Claude, OpenAI or Sarvam key. The Mac app is native Swift and the Windows app is Rust with Tauri. MIT licensed and part of the Sarvam Startup Program. The latest version is 1.11.2. This site has a Murmur program on the desktop that plays the 70-second film, a 3D animation made in Blender.",
+    stack: ["Swift", "Rust", "On-device speech", "Fine-tuned models", "AI agents"],
+    live: "https://usemurmur.org/",
     source: "https://github.com/shubhamsWEB/murmur-app",
+    app: ["murmur", "Watch the film"],
     frame: true,
   },
   {
@@ -111,13 +121,29 @@ export const projects = [
     folder: "web",
     name: "Sudoku Clan",
     year: "2026",
-    desc: "Real-time multiplayer Sudoku with five modes: race a rival in Clash, fight over one shared board in Territory, take turns in Duel, survive an 8-player Battle Royale, or team up in Split Sight co-op. Solo play has teaching hints, a daily puzzle and a 3D board. Free in the browser, with Android and iOS apps on the way.",
+    desc: "Real-time multiplayer Sudoku with five modes: race a rival in Clash, fight over one shared board in Territory, take turns in Duel, survive an 8-player Battle Royale, or team up in Split Sight co-op. Playing alone, there's a daily puzzle and 1,200 more across six levels. Free on iPhone, Android and the web, with no ads.",
     notes:
-      "Sudoku Clan grew out of Sudoku 2.0, one of Shubham's first React projects from 2021, rebuilt from scratch in 2026. Clash is a 1 v 1 race on the same puzzle where finishing rows fires attacks such as Ice and Fog. Territory is 1 v 1 on one shared board, claiming cells in your colour. Duel is turn-based, and harder logic scores more. Battle Royale puts up to 8 players on quick sprint boards and knocks out the slowest each round. Split Sight is two-player co-op where each player sees different clues. Players can quick match or invite a friend with a room code, play as a guest or sign in with Google to keep progress, and each competitive mode has its own rating. The game server is the referee for every move, so results can't be faked, and live matches carry on through server updates. Puzzles are generated to be solvable by logic alone and graded by the hardest technique they need. One TypeScript engine is shared by the React app and the Node.js WebSocket server, and the mobile apps wrap the same build with Capacitor. This site has a Sudoku Clan program on the desktop that runs the game inside a window.",
-    stack: ["React", "TypeScript", "Node.js", "WebSockets", "Three.js"],
+      "Sudoku Clan grew out of Sudoku 2.0, one of Shubham's first React projects from 2021, rebuilt from scratch in 2026. It is live on the App Store and Google Play as well as in the browser. Clash is a 1 v 1 race on the same puzzle where finishing rows, columns and boxes powers attacks. Territory is 1 v 1 on one shared board, claiming cells in your colour. Duel is turn-based, and harder logic scores more. Battle Royale puts up to 8 players on quick boards and knocks out the slowest each round. Split Sight is two-player co-op where each player sees different clues. Players can quick match, invite friends from a list that shows who is online, or share a room code. Each competitive mode has its own rating, with leagues from Bronze to Grandmaster and in-game leaderboards. The game server is the referee for every move, and live matches carry on through server updates. One TypeScript engine is shared by the React app and the Node.js WebSocket server, and the mobile apps wrap the same build with Capacitor. This site has a Sudoku Clan program on the desktop that runs the game inside a window.",
+    stack: ["React", "TypeScript", "Node.js", "WebSockets", "Capacitor"],
     live: "https://sudokuclan.app/",
     play: "https://play.sudokuclan.app/",
+    stores: [
+      ["App Store", "https://apps.apple.com/app/sudoku-clan-multiplayer/id6832792551"],
+      ["Google Play", "https://play.google.com/store/apps/details?id=app.sudokuclan"],
+    ],
+    app: ["sudoku", "Play"],
     frame: true,
+  },
+  {
+    id: "branchlink",
+    folder: "web",
+    name: "BranchLink",
+    year: "2026",
+    desc: "Connects a business's branch computers to the main server at head office, securely and from anywhere, so every branch works in the same accounting software. Desktop apps for Windows and Mac, with a web portal to manage devices and sign-ins.",
+    notes:
+      "Made by Copico Tech Solutions, Shubham's own business, for small companies whose branches share one accounting server over Remote Desktop. Each branch installs the app and enters a Business ID and a device code from the owner. The portal shows the devices on the network and handles branch logins, remote support and alerts.",
+    stack: ["Go", "TypeScript", "Private networking", "Windows and macOS"],
+    live: "https://branchlink.online/",
   },
   {
     id: "ring",
@@ -266,6 +292,7 @@ export const documents = {
     "  * Double-click desktop icons (tap on a phone).",
     "  * Right-click the desktop, the taskbar and title bars.",
     "  * Press Start, or Ctrl+Esc, for everything else.",
+    "  * Open Murmur to watch my voice assistant get through a day.",
     "  * Try the MS-DOS Prompt. Type HELP.",
     "  * Turn on sound with the speaker in the corner.",
     "  * Ask Floppy, the AI assistant in the corner, anything about my work.",

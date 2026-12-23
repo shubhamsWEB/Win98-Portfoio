@@ -1,19 +1,19 @@
 [
   {
-    "id": "sudoku-clan",
-    "date": "2026-11-12",
+    "id": "murmur-1-11",
+    "date": "2026-12-23",
     "source": "Project",
-    "title": "Sudoku Clan: Sudoku you play against friends",
-    "text": "My 2021 Sudoku game is now Sudoku Clan, with real-time matches: races, duels, co-op and an 8-player Battle Royale. Free in your browser.",
-    "url": "https://sudokuclan.app/"
+    "title": "Murmur now works hands-free",
+    "text": "Turn on Live mode on the Mac and just talk. Murmur opens things, compares them side by side and takes corrections while it works. Open Murmur on the desktop to watch it.",
+    "url": "https://usemurmur.org/"
   },
   {
-    "id": "murmur-1-7-3",
-    "date": "2026-11-11",
+    "id": "sudoku-clan-stores",
+    "date": "2026-12-10",
     "source": "Project",
-    "title": "Murmur 1.7.3 is out",
-    "text": "Murmur now has a private memory on the Mac: it keeps track of your people, promises and plans, and starts your day with a morning brief. Free for Mac and Windows.",
-    "url": "https://github.com/shubhamsWEB/murmur-app/releases/tag/v1.7.3"
+    "title": "Sudoku Clan is on iPhone and Android",
+    "text": "My multiplayer Sudoku is on the App Store and Google Play. Race a friend, share a board or survive an 8-player Battle Royale. Free, with no ads.",
+    "url": "https://sudokuclan.app/"
   },
   {
     "id": "portfolio-98-rebuild",
